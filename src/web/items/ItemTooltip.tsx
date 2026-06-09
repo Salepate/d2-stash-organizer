@@ -7,9 +7,7 @@ import { useState } from "preact/hooks";
 let UNIQUE_ID = 0;
 
 function Range({ range }: { range?: [number, number] }) {
-  if (!range) {
-    return null;
-  }
+  if (!range) return null;
   return <span class="sidenote"> [{range.join(" - ")}]</span>;
 }
 
@@ -33,6 +31,7 @@ export function ItemTooltip({ item }: { item: Item }) {
           </div>
         )
     ) ?? [];
+
   if (item.ethereal || item.sockets) {
     const toDisplay = [
       item.ethereal && "Ethereal",
@@ -65,10 +64,10 @@ export function ItemTooltip({ item }: { item: Item }) {
   );
   setGlobalMods?.unshift(<br />);
 
-  let reqline = null
-  if ( item.reqlevel && item.reqlevel > 1 )
-      reqline = <div>Level Required: {item.reqlevel || 1}</div>
-      
+  let reqline = null;
+  if (item.reqlevel && item.reqlevel > 1)
+    reqline = <div>Level Required: {item.reqlevel || 1}</div>;
+
   return (
     <span class="tooltip-container">
       <span
@@ -98,7 +97,6 @@ export function ItemTooltip({ item }: { item: Item }) {
             {item.durability[1] + (item.extraDurability ?? 0)}
           </div>
         )}
-        {/* TODO: requirements */}
         {magicMods}
         {setItemMods}
         {setGlobalMods}
